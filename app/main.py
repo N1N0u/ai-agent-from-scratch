@@ -29,6 +29,7 @@ def ask_llm(prompt: str) -> str:
 
 def main():
 
+    question_count = 0
     print("==============================")
     print("     LOCAL AI ASSISTANT")
     print("==============================")
@@ -43,14 +44,15 @@ def main():
         if question.lower() == "exit" or question.lower() == "bye":
 
             print("Agent: Goodbye!")
+            print(f"You asked {question_count} questions.")
             break
 
         if question.lower() == "help":
         
                     print("""Available commands:
 
-help  - Display commands
-exit/bye  - Close application """)
+                    help  - Display commands
+                    exit/bye  - Close application """)
                     continue
 
         # Ignore empty messages
@@ -61,7 +63,7 @@ exit/bye  - Close application """)
         try:
 
             response = ask_llm(question)
-
+            question_count+=1
             print("\nQwen:", response)
             print()
 
