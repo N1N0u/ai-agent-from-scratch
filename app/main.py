@@ -40,6 +40,10 @@ def main():
 
         question = input("You: ").strip()
 
+        if len(question) > 2000:
+            print("Question too long. Please enter a shorter question.")
+            continue
+
         # Exit condition
         if question.lower() == "exit" or question.lower() == "bye":
 
