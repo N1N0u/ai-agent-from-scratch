@@ -4,22 +4,15 @@ from dotenv import load_dotenv
 from ollama import Client
 
 
-# Load environment variables
 load_dotenv()
 
-# Read configuration
 MODEL = os.getenv("OLLAMA_MODEL")
 HOST = os.getenv("OLLAMA_HOST")
 
-# Create Ollama client
 client = Client(host=HOST)
 
 
 def ask_llm(prompt: str) -> str:
-    """
-    Send a message to the local LLM
-    and return its response.
-    """
 
     response = client.chat(
         model=MODEL,
@@ -36,19 +29,33 @@ def ask_llm(prompt: str) -> str:
 
 def main():
 
-    print("Local AI Agent - Lesson 01")
-    print("--------------------------")
-    print("Type 'exit' to quit.\n")
+    print("==============================")
+    print("     LOCAL AI ASSISTANT")
+    print("==============================")
+
+    print("Type 'exit' or 'bye' to quit.\n")
 
     while True:
 
-        question = input("You: ")
+        question = input("You: ").strip()
 
-        if question.lower() == "exit":
+        # Exit condition
+        if question.lower() == "exit" or question.lower() == "bye":
+
             print("Agent: Goodbye!")
             break
 
-        if not question.strip():
+        if question.lower() == "help":
+        
+                    print("""Available commands:
+
+help  - Display commands
+exit/bye  - Close application """)
+                    continue
+
+        # Ignore empty messages
+        if not question:
+
             continue
 
         try:
@@ -60,7 +67,7 @@ def main():
 
         except Exception as error:
 
-            print("Error:", error)
+            print(f"\nError: {error}\n")
 
 
 if __name__ == "__main__":
