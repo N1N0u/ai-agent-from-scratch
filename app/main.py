@@ -17,10 +17,10 @@ load_dotenv()
 MODEL = os.getenv("OLLAMA_MODEL")
 HOST = os.getenv("OLLAMA_HOST")
 
-client = Client(host=HOST)
+client = Client(HOST)
 
 
-def ask_llm(prompt: str, system_prompt: str = SYSTEM_PROMPT):
+def ask_llm(prompt, system_prompt= SYSTEM_PROMPT):
 
     response = client.chat(
         model=MODEL,
