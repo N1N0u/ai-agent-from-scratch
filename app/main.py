@@ -33,7 +33,10 @@ def ask_llm(prompt, system_prompt= SYSTEM_PROMPT):
                 "role": "user",
                 "content": prompt
             }
-        ]
+        ],
+        options={
+            "temperature": 0
+        }
     )
 
     return response.message.content
