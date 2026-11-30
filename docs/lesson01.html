@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 01 — AI Agent Fundamentals</title>
+<style>
+body{max-width:900px;margin:36px auto;padding:0 22px;font:16px/1.65 system-ui,sans-serif;color:#182230;background:#f6f8fc}
+section{background:white;border:1px solid #dce3ee;border-radius:12px;padding:20px 24px;margin:18px 0}
+h1,h2{line-height:1.25}code,pre{background:#eef2f7;border-radius:5px}code{padding:2px 5px}pre{padding:14px;overflow:auto}
+.done{color:#16794b;font-weight:700}
+</style></head><body>
+<h1>Lesson 01 — AI Agent Fundamentals</h1>
+<p class="done">Status: Completed · 30 November 2026</p>
+<section><h2>Learning objectives</h2>
+<ul><li>Distinguish a chatbot from a tool-using AI agent.</li><li>Understand the roles of the LLM, Python orchestrator, and tools.</li>
+<li>Connect Python to a local Qwen model through Ollama.</li><li>Implement a basic interactive loop and maintain conversation history.</li>
+<li>Use system instructions and separate configuration from application logic.</li></ul></section>
+<section><h2>Environment</h2>
+<ul><li>Python 3.14.4</li><li>Ollama 0.40.14</li><li>Model: <code>qwen2.5:7b</code></li><li>VS Code 1.147.0</li></ul></section>
+<section><h2>Core concepts</h2>
+<h3>Chatbot vs agent</h3><p>A basic chatbot receives messages and generates responses. A tool-using agent can additionally select actions, execute tools, observe their results, and continue toward a goal.</p>
+<h3>Responsibility split</h3><ul><li><strong>LLM:</strong> interprets the request and proposes an answer or action.</li><li><strong>Python agent/orchestrator:</strong> controls the workflow, validates proposed actions, executes permitted operations, and manages state.</li><li><strong>Tools:</strong> perform concrete operations and return observations.</li></ul>
+<h3>Agent loop</h3><pre>Receive request
+      ↓
+Send context to LLM
+      ↓
+Decide: answer or request a tool?
+      ↓
+If tool: validate → execute → observe result
+      ↓
+Send observation back to LLM
+      ↓
+Final response (or another bounded step)</pre>
+<p>The implementation built in this lesson does not yet implement the tool branch. That is intentional; tool calling is introduced in Lesson 05.</p></section>
+<section><h2>Practical work completed</h2>
+<ol><li>Verified Python, Ollama, Qwen and VS Code versions.</li><li>Installed/used the Ollama Python client and confirmed a Python script could receive a response from Qwen.</li><li>Explored a basic interactive loop using <code>while True</code>, <code>input()</code>, and <code>break</code>.</li><li>Maintained conversation history by appending both user and assistant messages to a <code>messages</code> list and sending the full list with each request.</li><li>Added a <code>system</code> message to define the assistant's role and behavior.</li><li>Combined the conversational components and added basic input handling and exception handling.</li><li>Moved the model name and system prompt into a separate <code>config.py</code> file and confirmed the configurable chatbot worked.</li></ol>
+</section>
+<section><h2>Conceptual evaluation</h2>
+<p>Scenario: find the largest file in the user's Documents folder.</p>
+<ul><li>The current implementation cannot complete this task because it has no file-inspection tool.</li><li>A filesystem tool would provide operations such as listing files and reading file metadata.</li><li>Python should validate the requested operation and path, execute the tool within allowed boundaries, collect the result, and return that observation to the LLM for interpretation and a user-facing answer.</li></ul>
+</section>
+<section><h2>Limitations at the end of Lesson 01</h2>
+<ul><li>No tool registry or tool calling yet.</li><li>No actual filesystem inspection.</li><li>Conversation history exists only in process memory and is lost when the program exits.</li><li>No persistent memory, planning, or autonomous multi-step tool execution.</li></ul>
+<p><strong>Conclusion:</strong> The result is a configurable conversational AI chatbot and a foundation for the future agent—not yet a complete tool-using agent.</p></section>
+<section><h2>Next lesson</h2><p>Lesson 02 — Understanding LLMs: tokens, tokenization, next-token prediction, model parameters, temperature, context windows, message roles, streaming, metadata and model limitations.</p></section>
+</body></html>
