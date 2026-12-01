@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson 02 - Understanding LLMs</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.7;
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 25px;
+        color: #333;
+        background: #fafafa;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #17365d;
+      }
+
+      h1 {
+        border-bottom: 3px solid #2f75b5;
+        padding-bottom: 12px;
+      }
+
+      h2 {
+        margin-top: 35px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 6px;
+      }
+
+      code {
+        background: #eee;
+        padding: 3px 6px;
+        border-radius: 4px;
+      }
+
+      pre {
+        background: #f0f2f5;
+        padding: 15px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background: #e8eef5;
+      }
+
+      .completed {
+        color: #18743a;
+        font-weight: bold;
+      }
+
+      .note {
+        background: #eaf3fc;
+        border-left: 4px solid #2f75b5;
+        padding: 12px;
+        margin: 15px 0;
+      }
+
+      .success {
+        background: #e8f5e9;
+        border-left: 4px solid #2e7d32;
+        padding: 12px;
+        margin: 15px 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Lesson 02: Understanding Large Language Models (LLMs)</h1>
+
+    <p>
+      <strong>Status:</strong>
+      <span class="completed">Completed</span>
+    </p>
+
+    <p><strong>Completion date:</strong> December 1, 2026</p>
+
+    <h2>1. Lesson Objectives</h2>
+
+    <p>
+      Understand how Large Language Models process text, generate responses,
+      manage context, and expose useful configuration and performance
+      information.
+    </p>
+
+    <p>Environment used:</p>
+
+    <ul>
+      <li>Python 3.14</li>
+      <li>Ollama</li>
+      <li>Qwen 2.5 7B</li>
+      <li>Ollama Python client</li>
+      <li>Requests</li>
+    </ul>
+
+    <h2>2. Lesson Parts</h2>
+
+    <h3>Part 01: Token Inspection</h3>
+
+    <p>
+      Used <code>ollama.generate()</code> to inspect token counts and generation
+      metadata.
+    </p>
+
+    <p>Important attributes:</p>
+
+    <ul>
+      <li>
+        <code>prompt_eval_count</code>: Number of prompt tokens processed.
+      </li>
+      <li><code>eval_count</code>: Number of generated tokens.</li>
+      <li><code>total_duration</code>: Total request duration.</li>
+    </ul>
+
+    <h3>Part 02: Tokenization</h3>
+
+    <p>Explored how different text inputs produce different token counts.</p>
+
+    <p>Observed that:</p>
+
+    <ul>
+      <li>A token can represent a whole word.</li>
+      <li>A token can represent part of a word.</li>
+      <li>Punctuation can also be represented by tokens.</li>
+      <li>
+        Token counts can include model-specific prompt formatting overhead.
+      </li>
+    </ul>
+
+    <p>
+      Used Ollama's <code>/api/generate</code> endpoint and
+      <code>prompt_eval_count</code> to inspect token counts.
+    </p>
+
+    <h3>Part 03: Next-Token Prediction</h3>
+
+    <p>
+      Explored how an LLM generates text by predicting the next token
+      repeatedly.
+    </p>
+
+    <p>Example prompt:</p>
+
+    <pre>The capital of France is</pre>
+
+    <p>The model generated:</p>
+
+    <pre>The capital of France is Paris.</pre>
+
+    <p>
+      The model predicts a token, adds it to the context, and continues until it
+      reaches a stopping condition or generation limit.
+    </p>
+
+    <h3>Part 04: Temperature and Sampling</h3>
+
+    <p>Experimented with different temperature values:</p>
+
+    <pre>
+temperatures = [0, 0.3, 0.7, 1.0]
+</pre
+    >
+
+    <table>
+      <tr>
+        <th>Temperature</th>
+        <th>General Behavior</th>
+      </tr>
+      <tr>
+        <td>0</td>
+        <td>More predictable and consistent output.</td>
+      </tr>
+      <tr>
+        <td>0.3</td>
+        <td>Low variation.</td>
+      </tr>
+      <tr>
+        <td>0.7</td>
+        <td>More variation and creativity.</td>
+      </tr>
+      <tr>
+        <td>1.0</td>
+        <td>Greater sampling variation.</td>
+      </tr>
+    </table>
+
+    <p>
+      Also explored <code>num_predict</code>, which limits the maximum number of
+      generated tokens.
+    </p>
+
+    <h3>Part 05: Context Window</h3>
+
+    <p>Explored the context window using:</p>
+
+    <pre>
+options={
+    "num_ctx": 2048,
+    "num_predict": 150,
+    "temperature": 0
+}
+</pre
+    >
+
+    <p>
+      The context window represents the amount of tokenized information the
+      model can process at once.
+    </p>
+
+    <p>It can include:</p>
+
+    <ul>
+      <li>System instructions</li>
+      <li>User messages</li>
+      <li>Conversation history</li>
+      <li>Tool results</li>
+      <li>Generated response tokens</li>
+    </ul>
+
+    <div class="note">
+      The context window is not persistent memory. It is the model's available
+      token capacity for processing the current request and context.
+    </div>
+
+    <h3>Part 06: Chat Roles and Message Structure</h3>
+
+    <p>Used <code>ollama.chat()</code> with structured messages.</p>
+
+    <pre>
+messages = [
+    {
+        "role": "system",
+        "content": "You are a helpful assistant."
+    },
+    {
+        "role": "user",
+        "content": "What is a Python variable?"
+    }
+]
+</pre
+    >
+
+    <table>
+      <tr>
+        <th>Role</th>
+        <th>Purpose</th>
+      </tr>
+      <tr>
+        <td>system</td>
+        <td>Defines the assistant's behavior and instructions.</td>
+      </tr>
+      <tr>
+        <td>user</td>
+        <td>Contains the user's message or question.</td>
+      </tr>
+      <tr>
+        <td>assistant</td>
+        <td>Contains the assistant's response.</td>
+      </tr>
+    </table>
+
+    <h3>Part 07: Conversation History</h3>
+
+    <p>Implemented conversation history using a Python list.</p>
+
+    <p>Each user message and assistant response is appended to the list.</p>
+
+    <pre>
+messages.append({
+    "role": "user",
+    "content": user_input
+})
+
+messages.append({
+    "role": "assistant",
+    "content": assistant_message.content
+})
+</pre
+    >
+
+    <p>The complete message history is sent to Ollama with each new request.</p>
+
+    <div class="note">
+      This implementation maintains history only while the Python program is
+      running. Persistent memory will be explored in Lesson 07.
+    </div>
+
+    <h3>Part 08: Streaming Responses</h3>
+
+    <p>Implemented progressive response generation using:</p>
+
+    <pre>
+stream = ollama.chat(
+    model=MODEL,
+    messages=messages,
+    stream=True
+)
+
+for chunk in stream:
+    content = chunk.message.content
+    print(content, end="", flush=True)
+</pre
+    >
+
+    <p>Collected the complete response for conversation history:</p>
+
+    <pre>
+assistant_response += content
+</pre
+    >
+
+    <table>
+      <tr>
+        <th>Normal Response</th>
+        <th>Streaming Response</th>
+      </tr>
+      <tr>
+        <td>Waits until generation finishes.</td>
+        <td>Displays output progressively.</td>
+      </tr>
+      <tr>
+        <td>Returns the completed response.</td>
+        <td>Returns multiple response chunks.</td>
+      </tr>
+    </table>
+
+    <p>
+      Streaming chunks are text fragments and do not necessarily correspond to
+      complete words or individual tokens.
+    </p>
+
+    <h3>Part 09: LLM Limitations</h3>
+
+    <p>Explored three important limitations:</p>
+
+    <ol>
+      <li>
+        <strong>Hallucination:</strong> The model can generate incorrect or
+        unsupported information confidently.
+      </li>
+      <li>
+        <strong>Knowledge limitations:</strong> The model may not know recent
+        events or information outside its training knowledge.
+      </li>
+      <li>
+        <strong>Lack of external access:</strong> The model cannot automatically
+        inspect local files, browse websites, or execute Python code.
+      </li>
+    </ol>
+
+    <div class="note">
+      Describing an action is not the same as performing it. An agent needs
+      tools and appropriate permissions to interact with external systems.
+    </div>
+
+    <h3>Part 10: Model Configuration</h3>
+
+    <p>Combined model parameters into one configuration dictionary.</p>
+
+    <pre>
+CONFIG = {
+    "temperature": 0.3,
+    "num_predict": 200,
+    "num_ctx": 2048,
+    "top_p": 0.9,
+    "top_k": 40
+}
+</pre
+    >
+
+    <table>
+      <tr>
+        <th>Parameter</th>
+        <th>Purpose</th>
+      </tr>
+      <tr>
+        <td>temperature</td>
+        <td>Controls sampling variability.</td>
+      </tr>
+      <tr>
+        <td>num_predict</td>
+        <td>Maximum generated tokens.</td>
+      </tr>
+      <tr>
+        <td>num_ctx</td>
+        <td>Context window size.</td>
+      </tr>
+      <tr>
+        <td>top_p</td>
+        <td>Controls token selection using cumulative probability.</td>
+      </tr>
+      <tr>
+        <td>top_k</td>
+        <td>Limits selection to the most probable K tokens.</td>
+      </tr>
+    </table>
+
+    <h3>Part 11: LLM Performance Metrics</h3>
+
+    <p>Inspected Ollama performance metadata.</p>
+
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>Meaning</th>
+      </tr>
+      <tr>
+        <td>prompt_eval_count</td>
+        <td>Prompt tokens processed.</td>
+      </tr>
+      <tr>
+        <td>eval_count</td>
+        <td>Generated tokens.</td>
+      </tr>
+      <tr>
+        <td>prompt_eval_duration</td>
+        <td>Prompt processing duration.</td>
+      </tr>
+      <tr>
+        <td>eval_duration</td>
+        <td>Generation duration.</td>
+      </tr>
+      <tr>
+        <td>total_duration</td>
+        <td>Total request duration.</td>
+      </tr>
+    </table>
+
+    <p>Ollama reports these durations in nanoseconds.</p>
+
+    <p>Generation speed can be calculated as:</p>
+
+    <pre>
+tokens_per_second = eval_count / (eval_duration / 1_000_000_000)
+</pre
+    >
+
+    <h3>Part 12: Integrated Chatbot</h3>
+
+    <p>Combined the main concepts into one practical chatbot.</p>
+
+    <p>The implementation includes:</p>
+
+    <ul>
+      <li>Ollama and Qwen integration.</li>
+      <li>System instructions.</li>
+      <li>Conversation history.</li>
+      <li>Streaming responses.</li>
+      <li>Model configuration.</li>
+      <li>Token usage metrics.</li>
+      <li>Generation speed calculation.</li>
+    </ul>
+
+    <h2>3. Final Knowledge Checkpoint</h2>
+
+    <p>The learner answered five questions covering:</p>
+
+    <ol>
+      <li>Tokens and next-token prediction.</li>
+      <li>Temperature and sampling.</li>
+      <li>Context window.</li>
+      <li>Conversation history.</li>
+      <li>Streaming versus non-streaming.</li>
+    </ol>
+
+    <div class="success">
+      <strong>Result: PASSED</strong>
+      <p>
+        The learner demonstrated a good understanding of the main LLM concepts.
+      </p>
+    </div>
+
+    <h2>4. Important Clarifications</h2>
+
+    <ul>
+      <li>Tokens are not necessarily complete words.</li>
+      <li>
+        Temperature 0 generally produces more predictable output than
+        temperature 1.
+      </li>
+      <li>The context window is not persistent memory.</li>
+      <li>
+        Conversation history must be supplied again with each chat request.
+      </li>
+      <li>
+        Streaming displays generated text progressively; chunks may contain
+        partial words.
+      </li>
+      <li>
+        LLMs do not automatically execute actions or access local files without
+        tools.
+      </li>
+    </ul>
+
+    <h2>5. Final Lesson Outcome</h2>
+
+    <p>
+      At the end of this lesson, the learner has built a local streaming chatbot
+      with conversation history, configurable model parameters, and performance
+      measurement using Ollama and Qwen.
+    </p>
+
+    <p>
+      This is still a conversational chatbot foundation, not yet a complete
+      tool-using AI agent. Tool calling and orchestration will be introduced in
+      later lessons.
+    </p>
+
+    <h2>6. Next Lesson</h2>
+
+    <h3>Lesson 03: Prompt Engineering</h3>
+
+    <p>Upcoming topics:</p>
+
+    <ul>
+      <li>Prompt structure and design.</li>
+      <li>Writing effective system instructions.</li>
+      <li>Constraints and output formatting.</li>
+      <li>Few-shot prompting and examples.</li>
+      <li>Structured JSON output.</li>
+      <li>Prompt iteration and evaluation.</li>
+    </ul>
+
+    <hr />
+
+    <p><strong>AI Agent From Scratch — Lesson 02 Completed.</strong></p>
+  </body>
+</html>
