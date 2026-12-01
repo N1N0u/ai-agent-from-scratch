@@ -1,0 +1,447 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson 03 — Prompt Engineering</title>
+
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: #121d30;
+        --panel2: #17243a;
+        --text: #e8eef8;
+        --muted: #a9b7ca;
+        --accent: #65c7b4;
+        --success: #43c78b;
+        --line: #2a3a52;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.65 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 950px;
+        margin: 36px auto;
+        padding: 0 22px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.25;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      h2 {
+        margin-top: 32px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 9px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+
+      p,
+      li {
+        color: var(--muted);
+      }
+
+      code {
+        background: #202e43;
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #a9e6d9;
+      }
+
+      .badge {
+        background: #123d31;
+        color: #7ee0b2;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--panel);
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 11px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      th {
+        color: var(--accent);
+        background: var(--panel2);
+      }
+
+      pre {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <header class="card">
+        <p>AI AGENT FROM SCRATCH · LESSON DOCUMENTATION</p>
+
+        <h1>Lesson 03 — Prompt Engineering</h1>
+
+        <p>
+          <span class="badge">Completed · 2026-12-01</span>
+        </p>
+
+        <p>
+          Learn to design clear, constrained, reusable prompts and produce
+          structured LLM output that Python applications can consume.
+        </p>
+      </header>
+
+      <h2>1. Learning Objectives</h2>
+
+      <ul>
+        <li>Structure prompts with clear roles and tasks.</li>
+        <li>Understand system and user messages.</li>
+        <li>Control response length, style, content, and format.</li>
+        <li>Use examples to demonstrate expected output.</li>
+        <li>Generate structured JSON responses.</li>
+        <li>Use JSON Schema to constrain output.</li>
+        <li>Improve prompts through iteration and evaluation.</li>
+        <li>Handle uncertainty and reduce hallucinations.</li>
+        <li>Create reusable dynamic prompt templates.</li>
+      </ul>
+
+      <h2>2. Practical Parts Completed</h2>
+
+      <div class="card">
+        <h3>Part 01 — Basic Prompt Structure</h3>
+
+        <p>
+          Compared a vague prompt with a structured prompt containing a role,
+          task, audience, style, examples, and word limit.
+        </p>
+
+        <p>
+          Result: The structured prompt produced clearer and more controlled
+          responses.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Part 02 — System Instructions vs User Prompts</h3>
+
+        <p>Learned the difference between system and user messages.</p>
+
+        <ul>
+          <li>System: Defines the model's role, behavior, and rules.</li>
+          <li>User: Provides the specific request or task.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Part 03 — Prompt Constraints</h3>
+
+        <p>Learned to control responses through:</p>
+
+        <ul>
+          <li>Language constraints.</li>
+          <li>Length constraints.</li>
+          <li>Structure constraints.</li>
+          <li>Content constraints.</li>
+        </ul>
+
+        <p>
+          Constraints guide the model, but application code should still
+          validate important requirements.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Part 04 — Few-Shot Prompting</h3>
+
+        <p>
+          Provided examples of inputs and expected outputs before asking the
+          model to classify a new message.
+        </p>
+
+        <p>
+          Few-shot prompting helps the model understand the expected pattern and
+          improve consistency.
+        </p>
+
+        <ul>
+          <li>Zero-shot: No examples provided.</li>
+          <li>Few-shot: Examples provided.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Part 05 — Structured Output (JSON)</h3>
+
+        <p>Used Ollama's JSON output mode:</p>
+
+        <pre><code>format="json"</code></pre>
+
+        <p>Converted the response into a Python dictionary:</p>
+
+        <pre><code>result = json.loads(response.message.content)</code></pre>
+
+        <p>
+          This allows Python applications to access individual fields instead of
+          manually interpreting paragraphs.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Part 06 — JSON Schema</h3>
+
+        <p>Used a JSON Schema to define the expected response structure.</p>
+
+        <ul>
+          <li>Required fields.</li>
+          <li>Data types.</li>
+          <li>Allowed values.</li>
+        </ul>
+
+        <p>Difference:</p>
+
+        <ul>
+          <li><code>format="json"</code>: Requests valid JSON.</li>
+          <li><code>format=schema</code>: Constrains the JSON structure.</li>
+        </ul>
+
+        <p>
+          Schema constraints do not guarantee that the model's information is
+          factually correct.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Part 07 — Prompt Iteration</h3>
+
+        <p>
+          Compared a basic prompt with an improved prompt containing a role,
+          audience, analogy, practical example, language requirements, and word
+          limit.
+        </p>
+
+        <p>Learned that prompt engineering is an iterative process:</p>
+
+        <ol>
+          <li>Write an initial prompt.</li>
+          <li>Inspect the response.</li>
+          <li>Identify weaknesses.</li>
+          <li>Improve the prompt.</li>
+          <li>Compare the results.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>Part 08 — Handling Uncertainty</h3>
+
+        <p>
+          Instructed the model not to invent unknown functions and to
+          communicate uncertainty.
+        </p>
+
+        <p>
+          Tested the fictional function:
+          <code>ollama.create_unicorn_model()</code>
+        </p>
+
+        <p>
+          Qwen correctly acknowledged that it could not verify the function and
+          requested additional context.
+        </p>
+
+        <p>
+          Important: Prompt instructions can reduce hallucinations, but cannot
+          completely eliminate them.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Part 09 — Dynamic Prompt Templates</h3>
+
+        <p>
+          Created reusable prompts using Python's
+          <code>str.format()</code>.
+        </p>
+
+        <pre><code>prompt_template = """
+You are a {role}.
+Explain {topic}.
+Use {language}.
+"""</code></pre>
+
+        <p>
+          Dynamic values allow the same prompt structure to handle different
+          user requests.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Part 10 — Combining Prompt Techniques</h3>
+
+        <p>Built an interactive AI Task Analyzer.</p>
+
+        <p>Combined:</p>
+
+        <ul>
+          <li>System instructions.</li>
+          <li>User input.</li>
+          <li>Clear constraints.</li>
+          <li>JSON Schema.</li>
+          <li>Python JSON parsing.</li>
+        </ul>
+
+        <p>
+          The analyzer classifies tasks into Programming, Business, Personal, or
+          Other and assigns a priority.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Part 11 — Prompt Evaluation</h3>
+
+        <p>Compared prompts using:</p>
+
+        <ul>
+          <li>Accuracy.</li>
+          <li>Clarity.</li>
+          <li>Consistency.</li>
+          <li>Format.</li>
+          <li>Relevance.</li>
+        </ul>
+
+        <p>
+          Identified that explicitly requesting beginner-level language improves
+          the prompt.
+        </p>
+      </div>
+
+      <h2>3. Key Concepts</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Prompt Structure</td>
+            <td>Clear role, task, audience, context, and constraints.</td>
+          </tr>
+
+          <tr>
+            <td>System Message</td>
+            <td>Defines general behavior and instructions.</td>
+          </tr>
+
+          <tr>
+            <td>User Message</td>
+            <td>Contains the specific request.</td>
+          </tr>
+
+          <tr>
+            <td>Few-Shot Prompting</td>
+            <td>Provides examples of expected inputs and outputs.</td>
+          </tr>
+
+          <tr>
+            <td>JSON Mode</td>
+            <td>Requests a valid JSON response.</td>
+          </tr>
+
+          <tr>
+            <td>JSON Schema</td>
+            <td>Defines expected fields, types, and allowed values.</td>
+          </tr>
+
+          <tr>
+            <td>Prompt Template</td>
+            <td>A reusable prompt with dynamic placeholders.</td>
+          </tr>
+
+          <tr>
+            <td>Prompt Iteration</td>
+            <td>Improving prompts based on observed results.</td>
+          </tr>
+
+          <tr>
+            <td>Hallucination</td>
+            <td>When an LLM generates incorrect or fabricated information.</td>
+          </tr>
+
+          <tr>
+            <td>Prompt Evaluation</td>
+            <td>Assessing response quality and instruction-following.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. Project Files</h2>
+
+      <div class="card">
+        <pre><code>lessons/lesson03/
+├── part01_basic_prompts.py
+├── part02_system_vs_user.py
+├── part03_prompt_constraints.py
+├── part04_few_shot.py
+├── part05_structured_output.py
+├── part06_json_schema.py
+├── part07_prompt_iteration.py
+├── part08_handling_uncertainty.py
+├── part09_prompt_templates.py
+├── part10_task_analyzer.py
+└── part11_prompt_evaluation.py
+
+docs/
+└── lesson03.html</code></pre>
+      </div>
+
+      <h2>5. Knowledge Checkpoint</h2>
+
+      <div class="card">
+        <p><span class="badge">Passed</span></p>
+
+        <p>The learner correctly explained:</p>
+
+        <ul>
+          <li>The difference between system and user messages.</li>
+          <li>The purpose of few-shot prompting.</li>
+          <li>The difference between JSON</li>
+        </ul>
+      </div>
+    </main>
+  </body>
+</html>
