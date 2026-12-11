@@ -6,15 +6,15 @@ class OllamaAdapter:
     def __init__(self, model: str):
         self.model = model
 
-    def generate(self, prompt: str) -> str:
+    def generate(self, messages: list) -> str:
 
-        response = ollama.generate(
+        response = ollama.chat(
             model=self.model,
-            prompt=prompt,
+            messages=messages,
             options={
                 "temperature": 0,
                 "num_predict": 150
             }
         )
 
-        return response.response
+        return response.message.content

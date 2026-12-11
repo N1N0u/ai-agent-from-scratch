@@ -1,5 +1,6 @@
 from model_adapter import OllamaAdapter
 from agent_core import AgentCore
+from conversation_state import ConversationState
 
 
 MODEL = "qwen2.5:7b"
@@ -9,19 +10,30 @@ def main():
 
     adapter = OllamaAdapter(model=MODEL)
 
-    agent = AgentCore(model_adapter=adapter)
+    state = ConversationState()
 
-    print("AI Agent")
+    agent = AgentCore(
+        model_adapter=adapter,
+        conversation_state=state
+    )
+
+    print("AI Agent with Conversation Memory")
     print("Type 'exit' to quit.")
+    print("Type 'clear' to reset conversation.")
 
     while True:
 
-        user_input = input("\nYou: ")
+        user_input = input("\nYou: ").strip()
 
         if user_input.lower() == "exit":
             break
 
-        if not user_input.strip():
+        if user_input.lower() == "clear":
+            state.clear()
+            print("Conversation cleared.")
+            continue
+
+        if not user_input:
             continue
 
         response = agent.run(user_input)
