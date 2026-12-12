@@ -37,7 +37,14 @@ class ConversationState:
         if not 0 <= index < len(self.messages):
             raise IndexError("Message index out of range")
 
+        if self.messages[index]["role"] == "system":
+            raise ValueError("Cannot remove system instructions")
+
         return self.messages.pop(index)
 
     def clear(self):
-        self.messages.clear()
+        self.messages = [
+            message
+            for message in self.messages 
+            if message["role"] == "system"
+        ]
