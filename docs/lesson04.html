@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 04 — Agent Architecture</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10141d;
+      --panel: #191f2b;
+      --panel2: #202938;
+      --text: #e8edf5;
+      --muted: #aab6c8;
+      --accent: #79b8ff;
+      --green: #7bdba5;
+      --border: #344155;
+      --code: #0b1018;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 42px 22px 80px; }
+    header { margin-bottom: 30px; }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 10px 0; }
+    h2 { margin-top: 42px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h3 { margin-top: 26px; color: var(--accent); }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    .intro, .card, .callout {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin: 18px 0;
+    }
+    .status { display: inline-block; color: #07150d; background: var(--green); padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; }
+    pre {
+      background: var(--code); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; overflow-x: auto; color: #dce8f8; line-height: 1.5;
+      font-size: .9rem;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    :not(pre) > code { background: var(--panel2); padding: 2px 6px; border-radius: 5px; color: #b9d8ff; }
+    .diagram { white-space: pre; text-align: left; font-weight: 600; color: #cfe3ff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .grid .card { margin: 0; }
+    .label { color: var(--green); font-weight: 700; font-size: .82rem; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+    th, td { border: 1px solid var(--border); padding: 11px; text-align: left; }
+    th { background: var(--panel2); color: var(--text); }
+    td { color: var(--muted); }
+    .check li { margin: 8px 0; }
+    footer { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 18px; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">AI Agent From Scratch · Lesson 04</div>
+    <h1>Agent Architecture</h1>
+    <p>Designing a small, modular agent by separating responsibilities and defining clear component interfaces.</p>
+    <span class="status">Completed</span>
+  </header>
+
+  <section class="intro">
+    <h2 style="margin-top:0;border:0">Learning objectives</h2>
+    <p>By the end of this lesson, you should understand how to divide an agent into components, why the Agent Core should not depend directly on a specific LLM provider, and how conversation state moves through the system.</p>
+  </section>
+
+  <h2>1. Why architecture matters</h2>
+  <p>A first chatbot can place user input, model calls, conversation history, and output in one loop. That is acceptable for a tiny experiment, but it becomes difficult to maintain as features grow.</p>
+  <p><strong>Separation of concerns</strong> means giving each component one clear responsibility. The components can then be changed or extended without rewriting the entire application.</p>
+
+  <h3>Before: responsibilities mixed together</h3>
+  <pre><code>while True:
+    user_input = input("You: ")
+    response = ollama.generate(
+        model="qwen2.5:7b",
+        prompt=user_input
+    )
+    print(response.response)</code></pre>
+  <p>This loop handles user interaction and communicates directly with Ollama. If we change the model provider or add conversation memory, this code will need more changes.</p>
+
+  <h3>After: separate components</h3>
+  <div class="card">
+    <div class="diagram">User
+  │
+  ▼
+Application Entry Point
+  │
+  ▼
+Agent Core
+  ├── Conversation State
+  │
+  └── Model Interface
+        │
+        ▼
+    Ollama Adapter
+        │
+        ▼
+      Ollama
+        │
+        ▼
+     Qwen 2.5</div>
+  </div>
+  <p>The entry point handles interaction. Agent Core coordinates the work. Conversation State stores messages. The adapter communicates with the model provider.</p>
+
+  <h2>2. The main components</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Component 1</div>
+      <h3>Application Entry Point</h3>
+      <p>Receives user input, displays responses, and handles simple commands such as <code>exit</code> or <code>clear</code>.</p>
+    </div>
+    <div class="card">
+      <div class="label">Component 2</div>
+      <h3>Agent Core</h3>
+      <p>Coordinates the agent workflow. It adds the user message, obtains conversation history, calls the model interface, and stores the assistant response.</p>
+    </div>
+    <div class="card">
+      <div class="label">Component 3</div>
+      <h3>Conversation State</h3>
+      <p>Stores the messages exchanged during the conversation and provides methods to retrieve or clear them.</p>
+    </div>
+    <div class="card">
+      <div class="label">Component 4</div>
+      <h3>Model Interface</h3>
+      <p>Defines the contract that any model adapter must follow. In this lesson, the required method is <code>generate(messages)</code>.</p>
+    </div>
+    <div class="card">
+      <div class="label">Component 5</div>
+      <h3>Model Adapter</h3>
+      <p>Implements the interface and translates our application's request into the provider-specific Ollama call.</p>
+    </div>
+  </div>
+
+  <h2>3. Define the model interface</h2>
+  <p>The interface describes <em>what</em> an adapter must provide, without defining <em>how</em> a particular provider performs the request.</p>
+  <pre><code>from abc import ABC, abstractmethod
+
+
+class ModelInterface(ABC):
+
+    @abstractmethod
+    def generate(self, messages: list) -> str:
+        pass</code></pre>
+  <p>Any adapter used by Agent Core must implement <code>generate()</code> and return a string response.</p>
+
+  <h2>4. Implement the Ollama adapter</h2>
+  <p>The adapter contains the provider-specific code. Agent Core does not need to know the details of the Ollama Python package.</p>
+  <pre><code>import ollama
+
+from .model_interface import ModelInterface
+
+
+class OllamaAdapter(ModelInterface):
+
+    def __init__(self, model: str):
+        self.model = model
+
+    def generate(self, messages: list) -> str:
+
+        response = ollama.chat(
+            model=self.model,
+            messages=messages,
+            options={
+                "temperature": 0,
+                "num_predict": 150
+            }
+        )
+
+        return response.message.content</code></pre>
+
+  <h2>5. Manage conversation state</h2>
+  <p>Chat models do not automatically remember earlier turns just because we call them repeatedly. Our application sends the relevant message history with each request.</p>
+  <pre><code>class ConversationState:
+
+    def __init__(self):
+        self.messages = []
+
+    def add_message(self, role: str, content: str):
+        self.messages.append({
+            "role": role,
+            "content": content
+        })
+
+    def get_messages(self) -> list:
+        return self.messages.copy()
+
+    def clear(self):
+        self.messages.clear()</code></pre>
+  <p>Each message has a role and content. Typical roles include <code>user</code> and <code>assistant</code>; a system message can also be included when we add agent instructions.</p>
+
+  <h2>6. Build the Agent Core</h2>
+  <p>Agent Core depends on the abstract interface, not directly on <code>OllamaAdapter</code>. This is the key design decision that keeps the core independent of the provider.</p>
+  <pre><code>from .model_interface import ModelInterface
+from .conversation_state import ConversationState
+
+
+class AgentCore:
+
+    def __init__(
+        self,
+        model_adapter: ModelInterface,
+        conversation_state: ConversationState
+    ):
+        self.model_adapter = model_adapter
+        self.conversation_state = conversation_state
+
+    def run(self, user_input: str) -> str:
+
+        self.conversation_state.add_message("user", user_input)
+
+        messages = self.conversation_state.get_messages()
+
+        response = self.model_adapter.generate(messages)
+
+        self.conversation_state.add_message("assistant", response)
+
+        return response</code></pre>
+
+  <h2>7. Request lifecycle</h2>
+  <ol>
+    <li>The user enters a message in the application.</li>
+    <li>The application passes the text to <code>AgentCore.run()</code>.</li>
+    <li>Agent Core adds the user message to Conversation State.</li>
+    <li>Agent Core retrieves the current message history.</li>
+    <li>It sends that history to the Model Interface.</li>
+    <li>The Ollama adapter calls the configured model and returns its response.</li>
+    <li>Agent Core stores the assistant response and returns it to the application.</li>
+    <li>The application displays the response.</li>
+  </ol>
+
+  <h2>8. Project structure</h2>
+  <pre><code>lessons/
+└── lesson04/
+    ├── components/
+    │   ├── __init__.py
+    │   ├── agent_core.py
+    │   ├── conversation_state.py
+    │   ├── model_interface.py
+    │   └── model_adapter.py
+    ├── part01_separation_of_concerns.py
+    └── part02_agent_core.py</code></pre>
+  <p>Keeping lesson implementations inside <code>lessons/lesson04/</code> preserves the course structure and prevents lesson-specific experiments from accumulating in <code>app/main.py</code>.</p>
+
+  <h2>9. Run the agent</h2>
+  <p>From the repository root, activate your virtual environment if it is not already active, then run:</p>
+  <pre><code>python -m lessons.lesson04.part02_agent_core</code></pre>
+  <p>Try a short exchange that depends on previous context. Then enter <code>clear</code> and check that the next message starts a fresh conversation. Enter <code>exit</code> to stop the program.</p>
+
+  <h2>10. Key takeaways</h2>
+  <ul class="check">
+    <li>Each component has a focused responsibility.</li>
+    <li>Agent Core coordinates the workflow rather than communicating directly with a specific provider.</li>
+    <li>The Model Interface defines a contract for interchangeable adapters.</li>
+    <li>The Ollama Adapter contains provider-specific communication code.</li>
+    <li>Conversation State stores the message history that is sent to the model.</li>
+    <li>A modular design makes future changes easier, but does not automatically make the agent intelligent or autonomous.</li>
+  </ul>
+
+  <h2>Knowledge check</h2>
+  <div class="callout">
+    <p><strong>1. If we replace Ollama with another model provider, which component should change?</strong><br>Answer: The model adapter implementation. The new adapter should implement the same Model Interface.</p>
+    <p><strong>2. Should Agent Core need to change when the provider changes?</strong><br>Answer: No. Agent Core uses the interface, so it can continue calling <code>generate(messages)</code>.</p>
+    <p><strong>3. What must a new adapter implement?</strong><br>Answer: <code>ModelInterface</code>, including the <code>generate(messages: list) -&gt; str</code> method.</p>
+  </div>
+
+  <footer>
+    AI Agent From Scratch · Lesson 04 — Agent Architecture · Status: Completed
+  </footer>
+</main>
+</body>
+</html>
