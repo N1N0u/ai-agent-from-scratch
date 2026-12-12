@@ -1,5 +1,5 @@
-from model_interface import ModelInterface
-from conversation_state import ConversationState
+from .model_interface import ModelInterface
+from .conversation_state import ConversationState
 
 
 class AgentCore:
@@ -14,18 +14,12 @@ class AgentCore:
 
     def run(self, user_input: str) -> str:
 
-        self.conversation_state.add_message(
-            role="user",
-            content=user_input
-        )
+        self.conversation_state.add_message("user", user_input)
 
         messages = self.conversation_state.get_messages()
 
         response = self.model_adapter.generate(messages)
 
-        self.conversation_state.add_message(
-            role="assistant",
-            content=response
-        )
+        self.conversation_state.add_message("assistant", response)
 
         return response

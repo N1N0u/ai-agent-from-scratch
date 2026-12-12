@@ -1,6 +1,6 @@
-from model_adapter import OllamaAdapter
-from agent_core import AgentCore
-from conversation_state import ConversationState
+from lessons.lesson04.components.agent_core import AgentCore
+from lessons.lesson04.components.model_adapter import OllamaAdapter
+from lessons.lesson04.components.conversation_state import ConversationState
 
 
 MODEL = "qwen2.5:7b"

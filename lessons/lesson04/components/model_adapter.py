@@ -1,6 +1,6 @@
 import ollama
 
-from model_interface import ModelInterface
+from .model_interface import ModelInterface
 
 
 class OllamaAdapter(ModelInterface):
