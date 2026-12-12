@@ -1,4 +1,4 @@
-from model_adapter import OllamaAdapter
+from model_interface import ModelInterface
 from conversation_state import ConversationState
 
 
@@ -6,7 +6,7 @@ class AgentCore:
 
     def __init__(
         self,
-        model_adapter: OllamaAdapter,
+        model_adapter: ModelInterface,
         conversation_state: ConversationState
     ):
         self.model_adapter = model_adapter

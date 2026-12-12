@@ -1,7 +1,9 @@
 import ollama
 
+from model_interface import ModelInterface
 
-class OllamaAdapter:
+
+class OllamaAdapter(ModelInterface):
 
     def __init__(self, model: str):
         self.model = model
