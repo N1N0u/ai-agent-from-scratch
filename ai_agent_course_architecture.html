@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent From Scratch — Course Architecture</title>
+<style>
+:root {
+  --bg: #0b1020; --panel: #131b2e; --panel2: #1a2540; --text: #e8edf8;
+  --muted: #a8b4cc; --accent: #7dd3fc; --green: #86efac; --yellow: #fde68a;
+  --border: #2c3a58;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, sans-serif; }
+header { padding: 54px 22px 38px; background: linear-gradient(135deg,#172747,#10182b); border-bottom: 1px solid var(--border); }
+.wrap { max-width: 1050px; margin: auto; padding: 0 22px; }
+h1 { font-size: clamp(2rem,5vw,3.2rem); line-height: 1.15; margin: 0 0 12px; }
+h2 { margin-top: 42px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+h3 { margin-bottom: 6px; color: var(--accent); }
+p, li { color: var(--muted); }
+strong { color: var(--text); }
+.badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.82rem; font-weight:700; margin-right:6px; }
+.done { background:#123b2b; color:var(--green); }
+.pending { background:#3c3215; color:var(--yellow); }
+.note { background:var(--panel2); border-left:4px solid var(--accent); padding:14px 18px; border-radius:8px; margin:22px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; }
+.card h3 { margin-top:0; }
+code, pre { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+pre { white-space:pre-wrap; background:#080d18; border:1px solid var(--border); padding:18px; border-radius:10px; color:#d7e5ff; overflow:auto; }
+footer { margin-top:55px; padding:25px 0 45px; border-top:1px solid var(--border); color:var(--muted); }
+.small { font-size:.9rem; }
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<p class="small">MASTER COURSE ROADMAP · RECONSTRUCTED BACKUP</p>
+<h1>AI Agent From Scratch</h1>
+<p>Build a practical, modular AI agent in Python, understand every component, and connect it to a local language model through Ollama.</p>
+<div><span class="badge done">Lessons 01–04 completed</span><span class="badge pending">Lessons 05–18 planned</span></div>
+</div>
+</header>
+
+<main class="wrap">
+<section>
+<h2>1. Purpose and final outcome</h2>
+<p>This course takes the learner from the fundamentals of LLM-powered agents to a working, modular agent application. The implementation uses Python and a locally hosted model through Ollama. The focus is understanding the architecture and building it step by step—not copying a large framework.</p>
+<div class="note"><strong>Important backup note:</strong> This file is a reconstructed master roadmap. The original HTML source was not available to recover. Lessons 01–04 and the course rules below are based on the progress retained from the previous work. The titles and sequence for Lessons 05–18 are a coherent reconstruction, not a verified copy of the missing original roadmap.</div>
+</section>
+
+<section>
+<h2>2. Learning and implementation rules</h2>
+<ul>
+<li>Keep the fixed 18-lesson structure in this document. If a lesson needs adjustment, document the change rather than silently reordering the course.</li>
+<li>Teach one step at a time. Explain the concept, show a concise practical example, then continue only when the learner is ready.</li>
+<li>Use simple, practical explanations suitable for an intermediate Python developer.</li>
+<li>Each lesson's implementation belongs in its own directory under <code>lessons/lessonXX/</code>.</li>
+<li>Do not put lesson exercises or lesson-specific implementation code in <code>app/main.py</code>.</li>
+<li>Keep the application code modular and separate responsibilities into components.</li>
+<li>Use the local Ollama model as the initial LLM provider. The current model used in the project is <code>qwen2.5:7b</code>.</li>
+<li>Provide complete files when code changes are needed, not fragments that must be manually appended.</li>
+<li>Do not run hands-on Pytest exercises during the main 18 lessons. Testing with Pytest belongs to a separate post-course curriculum.</li>
+<li>Update the relevant lesson HTML documentation when each lesson is completed, and update this master roadmap's status.</li>
+<li>Do not run <code>git init</code> again in the existing repository.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Course roadmap — 18 lessons</h2>
+<div class="grid">
+<article class="card">
+<h3>01 · AI Agent Fundamentals</h3>
+<span class="badge done">Completed</span>
+<p>Understand what an AI agent is, what distinguishes it from a basic chatbot, and the main parts of an agent system.</p>
+</article>
+<article class="card">
+<h3>02 · Understanding LLMs</h3>
+<span class="badge done">Completed</span>
+<p>Understand tokens, context, generation, temperature, model limitations, and how an LLM responds to prompts.</p>
+</article>
+<article class="card">
+<h3>03 · Prompt Engineering</h3>
+<span class="badge done">Completed</span>
+<p>Build reusable prompts, define roles and instructions, constrain outputs, and use structured formats such as JSON.</p>
+</article>
+<article class="card">
+<h3>04 · Agent Architecture</h3>
+<span class="badge done">Completed</span>
+<p>Separate responsibilities and build an Agent Core, model interface, Ollama adapter, conversation state, and request lifecycle.</p>
+</article>
+<article class="card">
+<h3>05 · Project Structure and Configuration</h3>
+<span class="badge pending">Pending</span>
+<p>Organize the application package, configuration, environment variables, settings, and clean startup flow.</p>
+</article>
+<article class="card">
+<h3>06 · Conversation and Message Management</h3>
+<span class="badge pending">Pending</span>
+<p>Represent messages consistently, manage conversation history, handle resets, and prepare state for longer interactions.</p>
+</article>
+<article class="card">
+<h3>07 · Context Windows and Memory</h3>
+<span class="badge pending">Pending</span>
+<p>Understand context limits, history growth, short-term memory, summarization, and practical memory strategies.</p>
+</article>
+<article class="card">
+<h3>08 · Structured Outputs</h3>
+<span class="badge pending">Pending</span>
+<p>Request predictable JSON, validate model outputs, handle malformed responses, and separate generation from parsing.</p>
+</article>
+<article class="card">
+<h3>09 · Tools and Function Calling</h3>
+<span class="badge pending">Pending</span>
+<p>Understand tools, tool schemas, model-directed tool requests, execution, and returning tool results to the model.</p>
+</article>
+<article class="card">
+<h3>10 · Tool Execution and Safety</h3>
+<span class="badge pending">Pending</span>
+<p>Build a tool registry and execution layer with input validation, permission boundaries, error handling, and safe defaults.</p>
+</article>
+<article class="card">
+<h3>11 · Agent Control Loop</h3>
+<span class="badge pending">Pending</span>
+<p>Implement the observe–decide–act cycle, manage multiple model/tool turns, and define stop conditions and iteration limits.</p>
+</article>
+<article class="card">
+<h3>12 · Planning and Task Decomposition</h3>
+<span class="badge pending">Pending</span>
+<p>Break goals into manageable steps, track progress, handle dependencies, and revise a plan when results change.</p>
+</article>
+<article class="card">
+<h3>13 · Retrieval and Knowledge (RAG)</h3>
+<span class="badge pending">Pending</span>
+<p>Understand embeddings, chunking, vector search, retrieval, grounding, and how to provide external knowledge to the agent.</p>
+</article>
+<article class="card">
+<h3>14 · Streaming Responses</h3>
+<span class="badge pending">Pending</span>
+<p>Stream model output, process partial chunks, expose progress to the interface, and handle interrupted streams.</p>
+</article>
+<article class="card">
+<h3>15 · Errors, Reliability, and Observability</h3>
+<span class="badge pending">Pending</span>
+<p>Handle provider failures, timeouts, retries, logging, tracing, and useful diagnostics without hiding errors.</p>
+</article>
+<article class="card">
+<h3>16 · User Interface and API Layer</h3>
+<span class="badge pending">Pending</span>
+<p>Expose the agent through a simple interface or API while keeping the agent core independent from the presentation layer.</p>
+</article>
+<article class="card">
+<h3>17 · Persistence and Application Integration</h3>
+<span class="badge pending">Pending</span>
+<p>Persist conversations and application data, load state safely, and connect the components into a usable application.</p>
+</article>
+<article class="card">
+<h3>18 · Final Integration and Agent Review</h3>
+<span class="badge pending">Pending</span>
+<p>Integrate the complete agent, review architecture and limitations, document the system, and identify improvements for future work.</p>
+</article>
+</div>
+</section>
+
+<section>
+<h2>4. Current architecture</h2>
+<p>The course builds toward a modular architecture in which the agent core depends on interfaces rather than a specific model provider.</p>
+<pre>
+User
+  |
+  v
+Application Entry Point / Interface
+  |
+  v
+Agent Core
+  |----------------------|
+  v                      v
+Conversation State    Model Interface
+                           |
+                           v
+                     Ollama Adapter
+                           |
+                           v
+                         Ollama
+                           |
+                           v
+                      Qwen 2.5 7B
+</pre>
+<p>The model adapter handles provider-specific communication. The model interface defines the contract expected by the agent core. Conversation state manages the message history independently.</p>
+</section>
+
+<section>
+<h2>5. Known project implementation</h2>
+<p>The project is maintained in the existing repository:</p>
+<pre>~/Documents/GitHub/ai-agent-from-scratch</pre>
+<p>The implementation pattern for lessons is:</p>
+<pre>
+ai-agent-from-scratch/
+├── app/
+│   ├── __init__.py
+│   └── ...
+├── docs/
+│   ├── lesson01.html
+│   ├── lesson02.html
+│   ├── lesson03.html
+│   └── lesson04.html
+├── lessons/
+│   ├── lesson01/
+│   ├── lesson02/
+│   ├── lesson03/
+│   └── lesson04/
+│       ├── components/
+│       │   ├── agent_core.py
+│       │   ├── conversation_state.py
+│       │   ├── model_interface.py
+│       │   └── model_adapter.py
+│       ├── part01_separation_of_concerns.py
+│       └── part02_agent_core.py
+├── requirements.txt
+└── ...
+</pre>
+<p class="small">This is a representative structure based on the known Lesson 04 work; the actual local repository may contain additional files.</p>
+</section>
+
+<section>
+<h2>6. Lesson completion checklist</h2>
+<ul>
+<li>Concepts explained and understood.</li>
+<li>Implementation created in the lesson's own directory.</li>
+<li>Code reviewed for clear separation of responsibilities.</li>
+<li>Lesson documentation saved under <code>docs/lessonXX.html</code>.</li>
+<li>Completion status updated in this master file.</li>
+<li>Only then proceed to the next lesson.</li>
+</ul>
+</section>
+
+<section>
+<h2>7. Separate post-course curriculum</h2>
+<p>After Lesson 18, begin a separate testing curriculum. It can cover unit testing, Pytest fixtures, mocks, integration tests, and test design. These topics are intentionally not part of the hands-on work in the main 18 lessons.</p>
+</section>
+
+<footer>
+<strong>AI Agent From Scratch</strong><br>
+Master roadmap backup · Reconstructed 12 December 2026<br>
+<span class="small">Progress recorded: Lessons 01–04 completed. Next: Lesson 05 — Project Structure and Configuration.</span>
+</footer>
+</main>
+</body>
+</html>
