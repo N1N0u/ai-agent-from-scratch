@@ -7,7 +7,9 @@ from lessons.lesson04.components.conversation_state import ConversationState
 def main():
 
     adapter = OllamaAdapter()
-    state = ConversationState()
+    state = ConversationState(
+    system_prompt="You are a helpful AI assistant. Answer clearly and accurately."
+)
 
     agent = AgentCore(
         model_adapter=adapter,
